@@ -4,181 +4,184 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>Грибочки к Новому году | Еда Таки Да, Санкт-Петербург</title>
-  <meta name="description" content="Новогодний подарок с домашними грибочками. Выберите баночки или бокс, добавьте открытку и рассчитайте доставку по Петербургу. Демонстрационный макет.">
-  <meta property="og:title" content="Еда Таки Да | Грибочки к Новому году">
-  <meta property="og:description" content="Соберите подарок и посмотрите, сколько он будет стоить с доставкой по Санкт-Петербургу. Интерактивный макет.">
+  <title>Еда Таки Да | Доставка домашней еды в Санкт-Петербурге</title>
+  <meta name="description" content="Домашние завтраки, обеды, пицца, бургеры и выпечка. Выберите блюда и рассчитайте доставку по Санкт-Петербургу. Демонстрационный макет.">
+  <meta property="og:title" content="Еда Таки Да | Домашняя еда с доставкой в Петербурге">
+  <meta property="og:description" content="Соберите заказ на завтрак, обед или ужин. Интерактивный макет меню и корзины.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:image" content="https://x1nnon.github.io/eda-taki-da/assets/img/og.jpg">
-  <link rel="icon" href="assets/img/icon.png">
-  <link rel="apple-touch-icon" href="assets/img/icon.png">
+  <meta property="og:image" content="https://x1nnon.github.io/eda-taki-da/assets/food/cover.jpg">
+  <link rel="icon" href="assets/food/chef.svg">
+  <link rel="apple-touch-icon" href="assets/food/chef.png">
   <link rel="preload" href="assets/fonts/brygada-cyrillic-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" imagesrcset="assets/img/gift-768.webp 768w, assets/img/gift-1536.webp 1536w" imagesizes="(max-width: 720px) 100vw, min(61vw, 880px)">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="modulepreload" href="assets/menu.js">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <script type="module" src="app.js?v=2"></script>
 </head>
 <body>
-  <a class="skip" href="#main">К содержанию</a>
+  <a class="skip" href="#menu">К меню</a>
   <header>
     <div class="wrap bar">
-      <a href="#top" class="brand"><img class="print logo" src="assets/img/logo.webp" alt="" width="155" height="152">Еда Таки Да</a>
-      <nav aria-label="Главное меню" class="nav wide">
-        <a href="#gifts">Подарки</a><a href="#delivery">Доставка</a><a href="#faq">Вопросы</a>
-      </nav>
-      <div class="contacts"><a class="phone" href="tel:+79816880942"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-phone"></use></svg>+7 981 688-09-42</a><a class="vk" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Написать в VK <svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></div>
-      <button class="menu-btn" type="button" aria-label="Меню" aria-expanded="false" aria-controls="mobile-nav"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-list"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-x"></use></svg></button>
-      <nav aria-label="Меню на телефоне" id="mobile-nav" hidden>
-        <a href="#gifts">Подарки</a><a href="#delivery">Доставка</a><a href="#faq">Вопросы</a>
-        <a class="phone" href="tel:+79816880942"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-phone"></use></svg>+7 981 688-09-42</a><a class="vk" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Написать в VK <svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+      <a href="#top" class="brand"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-chef-hat-duotone"></use></svg>Еда Таки Да</a>
+      <nav class="wide" aria-label="Навигация"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+      <button class="city" data-location><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-map-pin"></use></svg><span>Санкт-Петербург</span><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></button>
+      <a class="phone" href="tel:+79816880942"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-phone"></use></svg>+7 981 688-09-42</a>
+      <button class="cart-button" data-cart><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-basket"></use></svg><span>Корзина</span><b data-number>0</b></button>
+      <button class="menu-btn round" aria-expanded="false" aria-label="Навигация" aria-controls="mobile-nav"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-list"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-x"></use></svg></button>
+      <nav id="mobile-nav" aria-label="Мобильная навигация" hidden>
+        <a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a><button data-gift>К Новому году</button><button data-location><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-map-pin"></use></svg> Санкт-Петербург <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></button>
+        <a class="phone" href="tel:+79816880942"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-phone"></use></svg>+7 981 688-09-42</a><a class="vk" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Написать в ВК <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-up-right"></use></svg></a>
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="main-title">
-      <div class="wrap showcase">
-        <div class="intro">
-          <div class="place"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-map-pin"></use></svg> Доставка по Санкт-Петербургу</div>
-          <h1 id="main-title">Грибочки<br><em>к Новому году</em></h1>
-          <p>Готовим со&nbsp;специями по&nbsp;семейному рецепту. Берите баночку к&nbsp;праздничному столу или подарочный бокс под&nbsp;ёлку.</p>
-          <a class="primary start" href="#gifts"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-gift"></use></svg>Собрать подарок<svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
-        </div>
-        <button type="button" class="scene" data-zoom="hero" aria-label="Рассмотреть праздничный бокс крупнее">
-          <img src="assets/img/gift-1536.webp" srcset="assets/img/gift-768.webp 768w, assets/img/gift-1536.webp 1536w" sizes="(max-width: 720px) 100vw, min(61vw, 880px)" alt="Две баночки грибочков в коробке с еловыми веточками и красным бантом" fetchpriority="high" width="1536" height="1024">
-        </button>
-        <div class="frost" aria-hidden="true"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-snowflake"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-star-four-fill"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-star-four-fill"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-snowflake"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-star-four-fill"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-snowflake"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-star-four-fill"></use></svg></div>
+  <main>
+    <div class="wrap showcase">
+      <section class="intro">
+        <h1>Домашняя еда<br><em>с доставкой</em></h1>
+        <p>Бесплатно от&nbsp;2&nbsp;000&nbsp;₽ в&nbsp;Калининском<br class="optional"> и&nbsp;Выборгском районах</p>
+        <a class="primary" href="#menu">Выбрать блюда <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-down"></use></svg></a>
+        <img fetchpriority="high" src="assets/food/hero-1024.webp" srcset="assets/food/hero-520.webp 520w, assets/food/hero-1024.webp 1024w" sizes="(max-width:760px) 57vw, min(37vw,520px)" width="1024" height="1024" alt="Домашние пельмени со сметаной и укропом">
+      </section>
+      <button class="promo" data-gift>
+        <span class="promo-text">Грибочки<br><em>к Новому году</em></span>
+        <span class="round"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-up-right"></use></svg></span>
+        <span class="snow" aria-hidden="true"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-snowflake"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-star-four-fill"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-snowflake"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-star-four-fill"></use></svg></span>
+        <img src="assets/img/gift-768.webp" width="768" height="512" alt="" fetchpriority="high">
+      </button>
+    </div>
+    <section class="wrap catalog" id="menu" aria-labelledby="menu-title">
+      <div class="menu-heading">
+        <h2 id="menu-title">Меню</h2>
+        <div class="search"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-magnifying-glass"></use></svg><input type="search" enterkeyhint="search" id="search" aria-label="Поиск по меню" placeholder="Найти блюдо" maxlength="80" autocomplete="off"></div>
+        <button id="favorites" aria-pressed="false" aria-label="Избранное"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-heart"></use></svg><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-heart-fill"></use></svg><span>Избранное</span></button>
       </div>
-      <div class="trim" aria-hidden="true"></div>
+      <div class="categories">
+        <button type="button" class="scroll left round" aria-label="Предыдущие категории" hidden><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-left"></use></svg></button>
+        <div class="filters" role="group" aria-label="Категории блюд"></div>
+        <button type="button" class="scroll right round" aria-label="Следующие категории" hidden><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-right"></use></svg></button>
+      </div>
+      <noscript>Для работы меню нужен JavaScript. Можно посмотреть <a href="https://vk.com/eda_taki_da">меню в ВК</a>.</noscript>
+      <div id="status" class="sr" role="status"></div>
+      <div id="products" class="grid"></div>
+      <div id="no-results" hidden>
+        <h3></h3><p></p><button class="secondary" id="reset">Показать всё меню</button>
+      </div>
+      <button class="more secondary" hidden>Показать ещё <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></button>
+      <p class="demo">Это макет. Цены и изображения для примера. Наличие блюд и&nbsp;стоимость подтвердим в&nbsp;ВК.</p>
     </section>
-    <noscript>Для расчёта включите JavaScript или <a href="https://vk.com/eda_taki_da">напишите нам в ВК</a>.</noscript>
-    <form class="wrap builder" id="gifts">
-      <div class="choices">
-        <section aria-labelledby="pick-title">
-          <h2 id="pick-title">Соберите подарок<img src="assets/img/bow.webp" class="print bow" width="152" height="138" alt=""></h2>
-          <p class="hint">Можно взять и&nbsp;баночки, и&nbsp;боксы. Цены и&nbsp;упаковка для&nbsp;примера.</p>
-          <div class="products">
-            <article class="product" data-item="jar">
-              <button type="button" class="photo" data-zoom="jar" aria-label="Рассмотреть крупнее. Баночка грибочков">
-                <img src="assets/img/jar.webp" alt="Стеклянная баночка с бечёвкой и веточкой ели" width="750" height="726" loading="lazy">
-                <span><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-magnifying-glass-plus"></use></svg></span>
-              </button>
-              <div class="info">
-                <h3>Баночка грибочков</h3>
-                <p>Без подарочной упаковки</p>
-                <div class="row">
-                  <strong class="cost">650&nbsp;₽</strong>
-                  <div class="stepper" role="group" aria-label="Баночка грибочков">
-                    <button type="button" data-step="-1" aria-label="Убрать одну штуку. Баночка грибочков" disabled><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-minus"></use></svg></button>
-                    <span class="count">0</span>
-                    <button type="button" data-step="1" aria-label="Добавить одну штуку. Баночка грибочков"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-plus"></use></svg></button>
-                  </div>
-                </div>
-              </div>
-            </article>
-            <article class="product picked" data-item="box">
-              <button type="button" class="photo" data-zoom="box" aria-label="Рассмотреть крупнее. Подарочный бокс">
-                <img src="assets/img/box.webp" alt="Грибочки в открытой коробке с бантом" width="860" height="833" loading="lazy">
-                <span><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-magnifying-glass-plus"></use></svg></span>
-              </button>
-              <div class="info">
-                <h3>Подарочный бокс</h3>
-                <p>Две баночки в коробке с лентой</p>
-                <div class="row">
-                  <strong class="cost">1&nbsp;500&nbsp;₽</strong>
-                  <div class="stepper" role="group" aria-label="Подарочный бокс">
-                    <button type="button" data-step="-1" aria-label="Убрать одну штуку. Подарочный бокс" ><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-minus"></use></svg></button>
-                    <span class="count">1</span>
-                    <button type="button" data-step="1" aria-label="Добавить одну штуку. Подарочный бокс"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-plus"></use></svg></button>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-          <div class="letter">
-            <label class="note-toggle"><input type="checkbox" id="note-check" aria-controls="note-box"><span class="tick"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-check"></use></svg></span>Добавить открытку<span class="free">Бесплатно</span></label>
-            <div id="note-box" hidden>
-              <div class="postcard"><img class="print" src="assets/img/pine.webp" width="350" height="323" alt="" loading="lazy">
-                <label for="note">Что написать на открытке?</label>
-                <textarea maxlength="120" id="note" rows="3" placeholder="Например, «Мамуля, с Новым годом!»" disabled></textarea>
-                <span id="length">0 / 120</span>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section id="delivery" aria-labelledby="delivery-title">
-          <h2 id="delivery-title">Доставка</h2>
-          <p class="hint">В&nbsp;Калининский и&nbsp;Выборгский районы привезём бесплатно при&nbsp;заказе от&nbsp;2&nbsp;000&nbsp;₽. Для&nbsp;остальных районов цену уточним в&nbsp;переписке.</p>
-          <div class="fields">
-            <div><label for="district">Район Петербурга</label>
-              <div class="control"><select id="district">
-                <option>Адмиралтейский</option>
-                <option>Василеостровский</option>
-                <option>Выборгский</option>
-                <option selected>Калининский</option>
-                <option>Кировский</option>
-                <option>Колпинский</option>
-                <option>Красногвардейский</option>
-                <option>Красносельский</option>
-                <option>Кронштадтский</option>
-                <option>Курортный</option>
-                <option>Московский</option>
-                <option>Невский</option>
-                <option>Петроградский</option>
-                <option>Петродворцовый</option>
-                <option>Приморский</option>
-                <option>Пушкинский</option>
-                <option>Фрунзенский</option>
-                <option>Центральный</option>
-              </select><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-caret-down"></use></svg></div>
-            </div>
-            <div>
-              <label for="day">К какому дню?</label>
-              <div class="control"><input type="date" id="day" required aria-describedby="day-hint"></div>
-            </div>
-          </div>
-          <div class="dates" role="group" aria-label="Ближайшие даты"></div>
-          <p class="help" id="day-hint">Дату подтвердим в&nbsp;сообщениях ВК.</p>
-        </section>
+    <section class="wrap delivery" id="delivery" aria-labelledby="delivery-title">
+      <div>
+        <h2 id="delivery-title">Доставка по Петербургу</h2>
+        <p>В Калининский и Выборгский районы заказы от&nbsp;2&nbsp;000&nbsp;₽ привозим бесплатно. Для остальных районов стоимость зависит от адреса.</p>
+        <button class="secondary" data-location><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-map-pin"></use></svg>Выбрать район</button>
       </div>
-      <aside class="receipt" id="receipt" aria-labelledby="basket-title">
-        <img class="print pine" src="assets/img/pine.webp" width="350" height="323" alt="">
-        <h2 id="basket-title">Ваш подарок</h2>
-        <div class="lines" id="items"></div>
-        <div class="ship-row"><span>Доставка</span><strong id="fee"></strong></div>
-        <div class="destination"><span id="where"></span> <a href="#delivery" id="when">Выбрать дату</a></div>
-        <p id="threshold"></p>
-        <div class="total" aria-live="polite" aria-atomic="true">Итого <strong id="total"></strong></div>
-        <button type="submit" class="primary submit" id="prepare">Подготовить заказ<svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-right"></use></svg></button>
-        <p class="fine"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-info"></use></svg><span>Это макет. Сумма примерная, заказ никуда не&nbsp;отправляется.</span></p>
-      </aside>
-    </form>
-    <section id="faq" class="wrap faq" aria-labelledby="faq-title">
-      <div><h2 id="faq-title">Частые вопросы</h2>
-        <img src="assets/img/truck.webp" class="print truck" loading="lazy" alt="" width="600" height="425">
-      </div>
-      <div class="answers">
-        <details><summary>Что входит в подарочный бокс?<svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-plus"></use></svg></summary><p>Здесь показан вариант с&nbsp;двумя баночками в&nbsp;коробке с&nbsp;лентой. Точный состав, объём и&nbsp;оформление уточните <a href="https://vk.me/eda_taki_da" target="_blank" rel="noopener noreferrer">в&nbsp;сообщениях ВК</a>.</p></details>
-        <details><summary>Можно ли заказать к определённому дню?<svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-plus"></use></svg></summary><p>Укажите желаемую дату в&nbsp;разделе <a href="#delivery">«Доставка»</a>. Перед праздниками лучше написать заранее, чтобы мы проверили, успеем ли приготовить и&nbsp;привезти заказ.</p></details>
-        <details><summary>Как узнать точную стоимость?<svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-plus"></use></svg></summary><p>Цены в&nbsp;макете приведены для примера. Соберите подарок и&nbsp;скопируйте готовый текст. Вставьте его в&nbsp;диалог с&nbsp;нами в&nbsp;ВК. Мы проверим наличие и&nbsp;рассчитаем доставку до&nbsp;вашего адреса.</p></details>
-        <details><summary>Где посмотреть остальное меню?<svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-plus"></use></svg></summary><p>В&nbsp;<a href="https://vk.com/eda_taki_da" target="_blank" rel="noopener noreferrer">сообществе «Еда Таки Да»</a> есть и&nbsp;другие домашние блюда, от&nbsp;пельменей ручной лепки до&nbsp;свежей выпечки.</p></details>
+      <div class="questions">
+        <details><summary>Как оформить заказ?<svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-plus"></use></svg></summary><p>Добавьте блюда в корзину, выберите район и дату. Скопируйте готовый текст и отправьте нам в ВК. Мы проверим наличие и согласуем время и стоимость.</p></details>
+        <details><summary>Что значит «по запросу»?<svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-plus"></use></svg></summary><p>Меню меняется каждую неделю. Добавьте блюдо к заказу, и мы уточним состав, вес порции и цену на выбранный день.</p></details>
+        <details><summary>Можно добавить подарок к обеду?<svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-plus"></use></svg></summary><p>Да, в разделе <button data-gift>«Грибочки к Новому году»</button> выберите баночку или бокс. В корзине можно подписать открытку для получателя.</p></details>
       </div>
     </section>
-    <a class="mbar" href="#receipt" inert><span><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-gift"></use></svg>Ваш подарок</span><strong id="mini-total"></strong><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-right"></use></svg></a>
+    <button class="mobile-cart" data-cart hidden><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-basket"></use></svg>Корзина <b data-number>0</b><span id="mobile-total"></span><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-right"></use></svg></button>
+    <div class="sr" id="live" role="status"></div>
   </main>
-  <footer><div class="trim" aria-hidden="true"></div>
-    <div class="wrap"><a href="#top" class="brand"><img class="print logo" src="assets/img/logo.webp" alt="" width="155" height="152">Еда Таки Да</a><span>Домашняя еда в&nbsp;Санкт-Петербурге</span><a class="phone" href="tel:+79816880942"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-phone"></use></svg>+7 981 688-09-42</a><a class="vk" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Написать в VK <svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a></div>
+  <footer id="contacts">
+    <div class="wrap"><a href="#top" class="brand"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-chef-hat-duotone"></use></svg>Еда Таки Да</a><p>Санкт-Петербург, пр.&nbsp;Непокорённых, 74</p><a class="phone" href="tel:+79816880942"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-phone"></use></svg>+7 981 688-09-42</a><a class="vk" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Написать в ВК <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-up-right"></use></svg></a></div>
   </footer>
-  <dialog id="photo-dialog" aria-label="Фотография подарка">
-    <button type="button" class="close" aria-label="Закрыть"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-x"></use></svg></button><img id="photo-large" alt=""><p>Вариант оформления для макета</p>
+
+  <dialog id="product" aria-labelledby="product-name">
+    <button type="button" class="close round" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-x"></use></svg></button>
+    <img id="detail-image" alt="">
+    <div class="inside">
+      <h2 id="product-name"></h2>
+      <p id="description"></p>
+      <div id="variants" role="group" aria-label="Варианты блюда"></div>
+      <div class="add-row"><div id="quantity"></div><button id="add" class="primary"></button></div>
+      <p class="micro">Цена и подача для примера</p>
+    </div>
+  </dialog>
+  <dialog id="holiday" aria-labelledby="holiday-title">
+    <button type="button" class="close round" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-x"></use></svg></button>
+    <div class="gift-art"><img src="assets/img/gift-768.webp" width="768" height="512" alt="Подарочный бокс с двумя баночками грибочков"></div>
+    <div class="inside">
+      <h2 id="holiday-title">Грибочки к&nbsp;Новому году</h2>
+      <p>Готовим со специями по семейному рецепту. Выбирайте баночки к столу и боксы под ёлку.</p>
+      <div id="gift-list"></div>
+      <label class="note-option"><input id="gift-check" type="checkbox" disabled> Добавить открытку бесплатно</label>
+      <textarea maxlength="120" id="gift-note" rows="2" placeholder="Например, «Мамуля, с Новым годом!»" aria-label="Текст открытки" hidden></textarea>
+      <button class="primary full" id="gift-apply" disabled>Добавить в корзину</button>
+      <p class="micro">Цены, состав и оформление для примера</p>
+    </div>
+  </dialog>
+  <dialog id="area" aria-labelledby="area-title">
+    <button type="button" class="close round" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-x"></use></svg></button>
+    <div class="inside">
+      <h2 id="area-title">Куда доставить?</h2>
+      <p>Санкт-Петербург</p>
+      <div class="select"><select class="district" aria-label="Район доставки"><option>Адмиралтейский</option><option>Василеостровский</option><option>Выборгский</option><option selected>Калининский</option><option>Кировский</option><option>Колпинский</option><option>Красногвардейский</option><option>Красносельский</option><option>Кронштадтский</option><option>Курортный</option><option>Московский</option><option>Невский</option><option>Петроградский</option><option>Петродворцовый</option><option>Приморский</option><option>Пушкинский</option><option>Фрунзенский</option><option>Центральный</option></select><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></div>
+      <p id="area-note"></p>
+      <button id="set-area" class="primary full">Выбрать район</button>
+    </div>
+  </dialog>
+  <dialog class="drawer" id="cart" aria-labelledby="cart-title">
+    <div class="drawer-head">
+      <button id="back" class="round" type="button" aria-label="Назад в корзину" hidden><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-left"></use></svg></button>
+      <h2 id="cart-title">Корзина</h2>
+      <button type="button" class="close round" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-x"></use></svg></button>
+    </div>
+    <div id="cart-empty">
+      <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-basket"></use></svg><h3>В корзине пока пусто</h3>
+      <p>Выберите блюда в меню</p><a class="primary" href="#menu" data-close>Перейти к меню <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-right"></use></svg></a>
+    </div>
+    <form id="order" hidden>
+      <div class="scrollable">
+        <div id="basket">
+          <div class="cart-top"><span id="count"></span><button type="button" id="clear"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-trash"></use></svg>Очистить</button></div>
+          <div id="cart-items"></div>
+          <div id="cart-card">
+            <label class="note-option"><input id="card-check" type="checkbox">Добавить открытку бесплатно</label>
+            <textarea maxlength="120" id="card-note" rows="2" aria-label="Подпись на открытке" placeholder="Что написать на открытке?" hidden></textarea>
+          </div>
+          <button type="button" id="continue"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-plus"></use></svg> Добавить ещё блюда</button>
+        </div>
+        <div class="shipping">
+          <label for="district">Район доставки</label>
+          <div class="select"><select class="district" id="district" aria-label="Район доставки"><option>Адмиралтейский</option><option>Василеостровский</option><option>Выборгский</option><option selected>Калининский</option><option>Кировский</option><option>Колпинский</option><option>Красногвардейский</option><option>Красносельский</option><option>Кронштадтский</option><option>Курортный</option><option>Московский</option><option>Невский</option><option>Петроградский</option><option>Петродворцовый</option><option>Приморский</option><option>Пушкинский</option><option>Фрунзенский</option><option>Центральный</option></select><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></div>
+          <p id="threshold"></p>
+        </div>
+        <div id="checkout" hidden>
+          <label for="day">Дата доставки</label>
+          <div id="dates"></div>
+          <input type="date" id="day" required disabled>
+          <label for="time">Удобное время</label>
+          <div class="select"><select id="time"><option>По договорённости</option><option>Утром</option><option>Днём</option><option>Вечером</option></select><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></div>
+          <label for="address">Улица и дом <small>по желанию</small></label>
+          <input id="address" autocomplete="off" placeholder="Можно уточнить в переписке" maxlength="130">
+          <label for="comments">Комментарий <small>по желанию</small></label>
+          <textarea id="comments" maxlength="300" rows="2" placeholder="Например, нужны приборы на двоих"></textarea>
+          <details class="review"><summary>Состав заказа <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-caret-down"></use></svg></summary><div id="review-items"></div></details>
+        </div>
+      </div>
+      <div class="drawer-total">
+        <div><span>Блюда</span><span id="subtotal"></span></div>
+        <div><span>Доставка</span><span id="shipping-fee"></span></div>
+        <div id="unknown" hidden></div>
+        <div class="final"><strong id="total-title">Итого</strong><strong id="total"></strong></div>
+        <button type="submit" class="primary full"><span id="next">Оформить заказ</span><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-right"></use></svg></button>
+        <p class="micro">Макет. Цены примерные, без оплаты и автоотправки.</p>
+      </div>
+    </form>
   </dialog>
   <dialog id="result" aria-labelledby="result-title">
-    <button type="button" class="close" aria-label="Закрыть"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-x"></use></svg></button><h2 id="result-title">Текст для ВК</h2>
-    <p>Скопируйте текст и&nbsp;вставьте в&nbsp;диалог с&nbsp;«Еда Таки Да». Сообщение отправляете вы сами.</p>
-    <textarea id="message" rows="8" readonly aria-label="Текст заказа"></textarea>
-    <div role="status" id="copied"></div>
-    <div class="actions">
-      <button type="button" id="copy" class="primary"><svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-copy"></use></svg>Скопировать</button>
-      <a class="vk" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Открыть ВК <svg aria-hidden="true" class="i"><use href="assets/icons.svg#i-arrow-up-right"></use></svg></a>
+    <button type="button" class="close round" aria-label="Закрыть" data-close><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-x"></use></svg></button>
+    <div class="inside">
+      <h2 id="result-title">Текст для ВК</h2>
+      <p>Скопируйте текст и отправьте его в сообщениях «Еда Таки Да». Кухня подтвердит наличие, сумму и время.</p>
+      <textarea id="message" rows="9" readonly aria-label="Текст заказа"></textarea>
+      <div role="status" id="copied"></div>
+      <div class="actions">
+        <button type="button" id="copy" class="primary"><svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-copy"></use></svg>Скопировать</button>
+        <a class="secondary" target="_blank" rel="noopener noreferrer" href="https://vk.me/eda_taki_da">Открыть ВК <svg aria-hidden="true" class="i"><use href="assets/icons.svg?v=2#i-arrow-up-right"></use></svg></a>
+      </div>
     </div>
   </dialog>
 </body>
