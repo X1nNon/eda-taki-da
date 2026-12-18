@@ -91,11 +91,18 @@ function refreshBuy(el) {
     : `<button type="button" data-${multiple?'view':'adjust'}="${multiple?p.id:key}" data-step="1" aria-label="${multiple?'Выбрать вариант':'Добавить в корзину'}. ${p.title}" class="plus">${n?'<b>'+n+'</b>':''}${svg('plus')}</button>`;
   el.innerHTML = `<strong>${price}</strong>${control}`;
 }
+function portionSummary(p) {
+  const options=p.variants;
+  if(options.length===1)return options[0].price===null?'Наличие уточним':options[0].label;
+  const weights=[...new Set(options.map(v=>v.label.split(' · ').at(-1)))];
+  if(weights.length===1)return options.length+(options.length===3?' начинки':' начинок')+' · '+weights[0];
+  const unit=weights[0].split(' ').at(-1);
+  if(weights.every(w=>w.endsWith(' '+unit)))return weights.map(w=>w.split(' ')[0]).join(' / ')+'\u00a0'+unit;
+  return weights.map(w=>w.replace(' ','\u00a0')).join(' / ');
+}
 function dish(p,index) {
   const like=likes.has(p.id);
-  const fillings=p.variants.length+(p.variants.length===3?' начинки':' начинок')+' · 100 г';
-  const size=p.variants.length>1 ? (['50','51'].includes(p.id)?fillings:p.variants.map(v=>v.label.split(' · ').at(-1)).filter((v,i,a)=>a.indexOf(v)===i).join(' / ')) :
-    p.variants[0].price===null?'Наличие уточним':p.variants[0].label;
+  const size=portionSummary(p);
   return `<article class="dish">
     <button type="button" class="view" data-view="${p.id}" aria-label="Подробнее. ${p.title}">
       <img src="${photo(p.id)}" alt="" width="378" height="250" loading="${index<4?'eager':'lazy'}">
@@ -198,6 +205,8 @@ function openDish(p) {
   refreshDish();
   $('#product').showModal();
   $('#product').scrollTop=0;
+  $('#variants').scrollTop=0;
+  if(variant)$('#variants [aria-pressed=true]').scrollIntoView({block:'nearest',behavior:'instant'});
 }
 function refreshDish() {
   const v=current.variants[variant];
